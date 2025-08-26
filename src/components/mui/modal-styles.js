@@ -2,6 +2,8 @@ import { css } from "lit-element";
 
 export default css`
     dialog {
+        max-width: 400px;
+        height: 90vh;
       border: none;
       border-radius: 8px;
       padding: 1.5rem;
@@ -26,5 +28,14 @@ export default css`
 
     .cerrar {
       background: #ccc;
+    }
+
+    #button-id{
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
     }
 `

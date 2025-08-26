@@ -41,8 +41,15 @@ class HomePage extends LitElement {
     }
   }
 
+  update(){
+    super.update()
+  }
+
+  _handleFavoritesChanged(e){
+    this.favorites = e.detail.favorites;
+  }
+
   render() {
-    console.log(this.isLoading,this.data )
     return html`
       <header>
         <img src="../../public/logotype.png" />
@@ -73,7 +80,7 @@ class HomePage extends LitElement {
             <characters-favorites .favorites=${this.favorites}></characters-favorites>
           </section>
           <section>
-            <characters-data .personajes=${this.data.results} .favorites=${this.favorites}></characters-data>
+            <characters-data @favorites-updated=${this._handleFavoritesChanged} .personajes=${this.data.results} .favorites=${this.favorites}></characters-data>
           </section>
         `}
         

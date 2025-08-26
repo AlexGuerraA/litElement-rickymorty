@@ -19,12 +19,14 @@ class MyModal extends LitElement {
 
     update(){
         super.update();
-        console.log(this.personaje)
+        console.log("update modal", this.personaje)
     }
 
     render() {
+        console.log("modal", this.personaje)
         return html`
             <dialog  id="my-modal">
+                <button id="button-id" class="close" @click=${this.close}>&times;</button>
                 <h3>Detalle del personaje</h3>
 
                 <div>
