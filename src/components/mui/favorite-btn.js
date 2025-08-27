@@ -8,6 +8,7 @@ class FavoriteButton extends LitElement {
 
     static get properties() {
         return {
+            favorites: { type: Array },
             personaje: { type: Object }
         }
     }
@@ -19,6 +20,17 @@ class FavoriteButton extends LitElement {
 
     update(){
         super.update();
+        if(this.favorites.find(fav => fav.id === this.personaje.id)){
+            const btn = this.shadowRoot.querySelector('.btn-favorite');
+            if(btn){
+                btn.classList.add('btn-favorite-active');
+            }
+        }else{
+            const btn = this.shadowRoot.querySelector('.btn-favorite');
+            if(btn){
+                btn.classList.remove('btn-favorite-active');
+            }
+        }
     }
 
     _sendData(){

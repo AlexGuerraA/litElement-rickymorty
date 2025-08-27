@@ -57,7 +57,7 @@ class CharactersData extends LitElement{
             </div>
             ${this.personajes.map(personaje => html`
                 <div class="col-3">
-                    <favorite-btn @favorite-changed=${this._handleFavoriteChanged} .personaje=${personaje}></favorite-btn>
+                    <favorite-btn @favorite-changed=${this._handleFavoriteChanged} .favorites=${this.favorites} .personaje=${personaje}></favorite-btn>
                     <span>${personaje.name}</span>
                     <span @click=${() => this._abrirModal(personaje)}>
                         <div>

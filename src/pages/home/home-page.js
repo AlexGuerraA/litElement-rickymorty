@@ -77,7 +77,7 @@ class HomePage extends LitElement {
         ${ this.isLoading ? html`<p>Cargando...</p>` : html`
           <section>
             <h1>Lista de personajes favoritos</h1>
-            <characters-favorites .favorites=${this.favorites}></characters-favorites>
+            <characters-favorites @favorites-updated=${this._handleFavoritesChanged}  .favorites=${this.favorites}></characters-favorites>
           </section>
           <section>
             <characters-data @favorites-updated=${this._handleFavoritesChanged} .personajes=${this.data.results} .favorites=${this.favorites}></characters-data>
